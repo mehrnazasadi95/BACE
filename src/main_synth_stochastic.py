@@ -2,10 +2,6 @@
 """
 BACE: Stochastic non-Gaussian synthetic graph recovery.
 
-Accompanies the NeurIPS 2026 paper:
-BACE: Behavior-Adaptive Connectivity Estimation
-from Multi-Region Neural Recordings.
-
 The stochastic synthetic suite evaluates directed graph recovery
 under linear dynamics with colored, non-Gaussian noise.
 
@@ -14,8 +10,6 @@ Data-generating dynamics:
     X_t = X_(t-1) + (-lambda * I + gamma * A_k) @ X_(t-1)
                   + mu_t
 
-where mu_t follows an autoregressive noise process with
-uniform innovations.
 
 Each context is associated with a distinct directed
 ground-truth adjacency matrix.
