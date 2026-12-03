@@ -2,9 +2,10 @@
 """
 BACE: Structured synthetic graph recovery.
 
-The structured synthetic suite consists of four regimes,
-each associated with a distinct directed ground-truth
-adjacency matrix.
+This suite consists of four regimes 𝓓₁–𝓓₄, each governed by a distinct
+sparse adjacency matrix A₍φ₎ with identical row degree but shifted edge placement.
+These datasets are designed to mimic the organization of the real neural data
+(8 regions × 4 behavioral contexts), while having known ground-truth connectivity.
 
 Each target node has two planted incoming edges, with
 context-dependent edge placement and no self-connections.
