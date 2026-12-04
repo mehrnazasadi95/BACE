@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""
+"""BACE: Behavior-Adaptive Connectivity Estimation from Multi-Region
+Neural Recordings (NeurIPS 2026).
+
 Input: [B, N, C, T_in].
 Output: [B, N, C, T_out]. Adjacency rows are targets and columns
 are sources. All regions within an experiment have the same C.
