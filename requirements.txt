@@ -1,0 +1,11 @@
+# Core dependencies
+torch==2.2.0
+numpy==1.23.5
+scipy==1.11.2
+matplotlib==3.8.0
+h5py==3.9.0
+
+# Recommended Python version: 3.10 or 3.11
+# CPU and NVIDIA GPU execution are supported.
+# For GPU installation, see the PyTorch installation guide:
+# https://pytorch.org/get-started/previous-versions/
