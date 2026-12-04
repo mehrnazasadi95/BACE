@@ -8,7 +8,6 @@ Supported experimental pipelines:
     - Human intracranial LFP recordings.
     - Structured synthetic dataset.
     - Stochastic non-Gaussian synthetic dataset.
-
 """
 
 import torch
@@ -37,6 +36,8 @@ class BaseConfig:
     d_hidden: int = 64
     d_timectx: int = 8
     d_proj: int = 32
+    alpha_g: float = 0.3          # graph-feedback strength
+    num_contexts: int = 4         # one adjacency matrix per context
 
     # Temporal windowing (samples)
     T_in: int = 100
@@ -147,7 +148,6 @@ class SynthStructuredConfig(BaseConfig):
 
     # Dataset dimensions
     num_nodes: int = 8
-    num_contexts: int = 4
     trials_per_context: int = 326
     seq_len: int = 400
 
@@ -179,9 +179,8 @@ class SynthStochasticConfig(BaseConfig):
         x(t+1) = x(t) + (-lambda * I + gamma * A_k) @ x(t)
                  + mu(t)
 
-    The noise term mu(t) follows an autoregressive process.
-
-    The existing submission generator uses Laplace innovations.
+    The noise term mu(t) is an autoregressive process driven by
+    uniform innovations, making it colored and non-Gaussian.
 
     Ground-truth adjacency matrices are used only for evaluation.
     """
@@ -190,14 +189,13 @@ class SynthStochasticConfig(BaseConfig):
 
     # Dataset dimensions
     num_nodes: int = 8
-    num_contexts: int = 4
     trials_per_context: int = 326
     seq_len: int = 400
 
     # Data-generating dynamics
     leak_sim: float = 0.30
     gamma_sim: float = 0.25
-    laplace_scale: float = 0.5
+    noise_scale: float = 0.5      # innovations ~ U(-noise_scale, noise_scale)
     noise_ar: float = 0.95
     spectral_radius: float = 0.9
 
