@@ -1,0 +1,71 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+
+# Experiment outputs
+out/
+outputs/
+logs/
+figs/
+graphs/
+metrics/
+runs/
+checkpoints/
+
+# Data files
+data/
+datasets/
+*.npy
+*.npz
+*.mat
+*.h5
+*.hdf5
+
+# Model checkpoints and serialized objects
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+
+# Generated figures
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+
+# Repository figures and documentation assets
+!/assets/
+!/assets/**/
+
+!/assets/**/*.png
+!/assets/**/*.jpg
+!/assets/**/*.jpeg
+!/assets/**/*.svg
+!/assets/**/*.pdf
+
+# Python environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Python build and testing artifacts
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
