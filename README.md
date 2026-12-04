@@ -82,7 +82,9 @@ contexts, adjust `RealDataConfig` in `src/config.py`.
 - channels ordered by region, with the same number of channels in every region
 - 400 samples per context window (1 kHz)
 
-Recordings must already be preprocessed.
+Recordings should already be preprocessed.
+
+As an example, the three datasets analyzed in the paper have the following dimensions:
 
 | Dataset | Regions | Channels per region | Trials per context |
 |---|---|---|---|
